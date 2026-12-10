@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ditanahdatar — Coffee & Space</title>
+  <meta name="description" content="Nikmati waktu terbaikmu di ditanahdatar. Manual brew, espresso based, coffee milk, dan aneka minuman segar tanpa ribet." />
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#beranda" class="brand-logo">
+        <span class="brand-monogram">DT</span>
+        <div class="brand-text">
+          <span class="brand-name">ditanahdatar</span>
+          <span class="brand-sub">COFFEE & SPACE</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#beranda">Beranda</a>
+        <a href="#menu-favorit">Favorit</a>
+        <a href="#katalog-menu">Menu</a>
+        <a href="#tentang">Tentang Kami</a>
+        <a href="#acara">Acara</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="quickSearchBtn" aria-label="Cari Menu" title="Cari Menu">
+          <i data-lucide="search"></i>
+        </button>
+        <button class="icon-btn cart-trigger" id="openCartBtn" aria-label="Keranjang Pesanan" title="Lihat Pesanan">
+          <i data-lucide="shopping-bag"></i>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <a href="#katalog-menu" class="btn btn-primary btn-sm nav-cta">
+          Pesan Sekarang <i data-lucide="arrow-right"></i>
+        </a>
+        <button class="icon-btn mobile-toggle" id="mobileMenuBtn" aria-label="Buka Menu Navigasi">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="beranda">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="pill-badge">
+            <i data-lucide="coffee"></i> Seduhan Hangat Setiap Hari
+          </span>
+          <h1 class="hero-title">Nikmati Waktu Terbaikmu di Tanah Datar</h1>
+          <p class="hero-desc">
+            Dari seduhan manual brew pilihan hingga racikan kopi susu gula aren dan minuman segar. Tempat singgah yang hangat untuk bekerja, bercerita, atau sekadar melepas penat.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#katalog-menu" class="btn btn-primary">
+              Lihat Menu <i data-lucide="arrow-right"></i>
+            </a>
+            <button class="btn btn-secondary" id="heroOrderBtn">
+              <i data-lucide="shopping-bag"></i> Pesan Online
+            </button>
+          </div>
+
+          <div class="hero-features">
+            <div class="hero-feat-item">
+              <span class="feat-icon"><i data-lucide="bean"></i></span>
+              <span>Biji Kopi<br />Pilihan</span>
+            </div>
+            <div class="hero-feat-item">
+              <span class="feat-icon"><i data-lucide="award"></i></span>
+              <span>Racikan<br />Barista</span>
+            </div>
+            <div class="hero-feat-item">
+              <span class="feat-icon"><i data-lucide="leaf"></i></span>
+              <span>Suasana<br />Nyaman</span>
+            </div>
+            <div class="hero-feat-item">
+              <span class="feat-icon"><i data-lucide="smile"></i></span>
+              <span>Varian<br />Lengkap</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-wrapper">
+            <img
+              src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80"
+              alt="Secangkir Latte Art hangat di ditanahdatar"
+              class="hero-main-img"
+            />
+          </div>
+
+          <!-- Floating Signature Card -->
+          <div class="floating-card">
+            <img
+              src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=240&q=80"
+              alt="Kopi Susu Gula Aren"
+              class="floating-thumb"
+            />
+            <div class="floating-info">
+              <span class="floating-tag">Signature</span>
+              <h4>Kopi Susu Gula Aren</h4>
+              <p>Espresso, susu segar & gula aren pilihan</p>
+              <div class="floating-bottom">
+                <span class="rating"><i data-lucide="star"></i> 4.9 (Favorit)</span>
+                <button
+                  class="add-circle-btn"
+                  onclick="addToCart('Kopi Susu Gula Aren', 'Coffee Milk')"
+                  aria-label="Tambah Kopi Susu Gula Aren"
+                  title="Tambah ke pesanan"
+                >
+                  <i data-lucide="plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: BENTO GRID 3 KOLOM -->
+    <section class="section-spacer" id="menu-favorit">
+      <div class="container bento-3-col">
+        <!-- Kolom Kiri: Menu Favorit -->
+        <div class="bento-card">
+          <div class="card-header">
+            <h3><i data-lucide="flame"></i> Menu Favorit</h3>
+            <a href="#katalog-menu" class="text-link">Semua <i data-lucide="arrow-right"></i></a>
+          </div>
+          <div class="mini-menu-grid">
+            <div class="mini-menu-item" onclick="addToCart('Kopi Susu Gula Aren', 'Coffee Milk')">
+              <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=300&q=80" alt="Kopi Susu Gula Aren" loading="lazy" />
+              <div class="mini-menu-meta">
+                <h4>Kopi Susu Gula Aren</h4>
+                <span>Coffee Milk</span>
+              </div>
+              <button class="mini-add" aria-label="Tambah">+</button>
+            </div>
+
+            <div class="mini-menu-item" onclick="addToCart('Cappuccino', 'Coffee Based')">
+              <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=300&q=80" alt="Cappuccino" loading="lazy" />
+              <div class="mini-menu-meta">
+                <h4>Cappuccino</h4>
+                <span>Coffee Based</span>
+              </div>
+              <button class="mini-add" aria-label="Tambah">+</button>
+            </div>
+
+            <div class="mini-menu-item" onclick="addToCart('Choco Macchiato', 'Signature')">
+              <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=300&q=80" alt="Choco Macchiato" loading="lazy" />
+              <div class="mini-menu-meta">
+                <h4>Choco Macchiato</h4>
+                <span>Signature</span>
+              </div>
+              <button class="mini-add" aria-label="Tambah">+</button>
+            </div>
+
+            <div class="mini-menu-item" onclick="addToCart('Americano', 'Coffee Based')">
+              <img src="https://images.unsplash.com/photo-1551030173-122aabc4489c?auto=format&fit=crop&w=300&q=80" alt="Americano" loading="lazy" />
+              <div class="mini-menu-meta">
+                <h4>Americano</h4>
+                <span>Coffee Based</span>
+              </div>
+              <button class="mini-add" aria-label="Tambah">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Tengah: Promo Banner -->
+        <div class="bento-card promo-card">
+          <div class="promo-content">
+            <span class="promo-badge"><i data-lucide="sparkles"></i> Penawaran Spesial</span>
+            <h2>Nikmati Promo 20% Untuk Pesanan Pertamamu</h2>
+            <p class="promo-code-box" id="copyPromoBtn" title="Klik untuk salin kode">
+              Gunakan kode: <strong>TANAHDATAR20</strong>
+              <i data-lucide="copy"></i>
+            </p>
+            <button class="btn btn-light" onclick="applyPromoAndOpenCart()">
+              Klaim & Pesan <i data-lucide="arrow-right"></i>
+            </button>
+          </div>
+          <div class="promo-image-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=500&q=80"
+              alt="Es Kopi Susu ditanahdatar"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Why Choose Us -->
+        <div class="bento-card">
+          <div class="card-header">
+            <h3>Kenapa ditanahdatar?</h3>
+          </div>
+          <div class="why-list">
+            <div class="why-item">
+              <div class="why-icon"><i data-lucide="coffee"></i></div>
+              <div>
+                <h4>Biji Kopi Terkurasi</h4>
+                <p>Dipilih dari petani lokal dan disangrai untuk karakter rasa yang konsisten.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-icon"><i data-lucide="droplets"></i></div>
+              <div>
+                <h4>Manual Brew & Espresso</h4>
+                <p>Tersedia teknik tubruk, V60 pour over, hingga racikan berbasis espresso.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-icon"><i data-lucide="cup-soda"></i></div>
+              <div>
+                <h4>Pilihan Non-Kopi Lengkap</h4>
+                <p>Dari matcha, mocktail segar, teh bunga telang, jus buah, hingga ice cream.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-icon"><i data-lucide="heart-handshake"></i></div>
+              <div>
+                <h4>Ruang Nyaman Bercerita</h4>
+                <p>Suasana tenang dan hangat untuk diskusi, bekerja, maupun bersantai.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: KATALOG MENU LENGKAP (TANPA HARGA) -->
+    <section class="section-spacer" id="katalog-menu">
+      <div class="container">
+        <div class="catalog-wrapper bento-card">
+          <div class="catalog-top">
+            <div>
+              <span class="pill-badge"><i data-lucide="book-open"></i> Daftar Sajian</span>
+              <h2 class="section-title">Menu Lengkap ditanahdatar</h2>
+              <p class="section-subtitle">Pilih kategori atau cari minuman favoritmu, lalu tambahkan ke daftar pesanan.</p>
+            </div>
+            <div class="search-box">
+              <i data-lucide="search"></i>
+              <input type="text" id="menuSearchInput" placeholder="Cari kopi, matcha, mocktail..." autocomplete="off" />
+            </div>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div class="category-tabs" id="categoryTabs" role="tablist">
+            <!-- Diisi otomatis via JS -->
+          </div>
+
+          <!-- Grid Daftar Menu -->
+          <div class="full-menu-grid" id="fullMenuGrid">
+            <!-- Diisi otomatis via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: BENTO GRID 2 KOLOM (ABOUT & EVENTS) -->
+    <section class="section-spacer" id="tentang">
+      <div class="container bento-2-col">
+        <!-- Tentang Kami -->
+        <div class="bento-card about-card">
+          <div class="about-text">
+            <h3>Tentang ditanahdatar</h3>
+            <p>
+              Kami percaya secangkir minuman yang baik selalu punya cara untuk mendekatkan cerita. Di <strong>ditanahdatar</strong>, setiap gelas diracik dengan perhatian pada detail—mulai dari seduhan kopi tradisional hingga kreasi modern.
+            </p>
+            <ul class="check-list">
+              <li><i data-lucide="check-circle-2"></i> 100% Biji Kopi Nusantara Pilihan</li>
+              <li><i data-lucide="check-circle-2"></i> Diseduh Segar Sesuai Pesanan</li>
+              <li><i data-lucide="check-circle-2"></i> Menu Kopi & Non-Kopi Lengkap</li>
+              <li><i data-lucide="check-circle-2"></i> Cocok untuk Kerja, Diskusi & Santai</li>
+            </ul>
+            <a href="#kontak" class="btn btn-primary btn-sm">
+              Kunjungi Kedai Kami <i data-lucide="arrow-right"></i>
+            </a>
+          </div>
+          <div class="about-img">
+            <img
+              src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=80"
+              alt="Suasana ruang seduh ditanahdatar"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <!-- Acara Mendatang -->
+        <div class="bento-card" id="acara">
+          <div class="card-header">
+            <h3>Acara & Komunitas</h3>
+            <a href="#kontak" class="text-link">Info Lengkap <i data-lucide="arrow-right"></i></a>
+          </div>
+          <div class="event-list">
+            <div class="event-item">
+              <div class="event-date">
+                <span class="day">24</span>
+                <span class="month">MEI</span>
+              </div>
+              <div class="event-info">
+                <h4>Kelas Dasar Seduh Manual</h4>
+                <p>Belajar teknik V60 & Vietnam Drip bersama barista</p>
+                <span class="event-time">14:00 - 16:00 WIB</span>
+              </div>
+              <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=200&q=80" alt="Manual Brew" loading="lazy" />
+            </div>
+
+            <div class="event-item">
+              <div class="event-date">
+                <span class="day">07</span>
+                <span class="month">JUN</span>
+              </div>
+              <div class="event-info">
+                <h4>Sesi Cupping Kopi Nusantara</h4>
+                <p>Eksplorasi profil rasa biji arabika & robusta pilihan</p>
+                <span class="event-time">11:00 - 13:00 WIB</span>
+              </div>
+              <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=200&q=80" alt="Coffee Cupping" loading="lazy" />
+            </div>
+
+            <div class="event-item">
+              <div class="event-date">
+                <span class="day">21</span>
+                <span class="month">JUN</span>
+              </div>
+              <div class="event-info">
+                <h4>Akustik Malam di Tanah Datar</h4>
+                <p>Sesi musik santai ditemani racikan signature mocktail</p>
+                <span class="event-time">19:30 - 22:00 WIB</span>
+              </div>
+              <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=200&q=80" alt="Akustik Malam" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: BENTO GRID 2 KOLOM (TESTIMONI & DELIVERY) -->
+    <section class="section-spacer">
+      <div class="container bento-2-col bento-testimonial-row">
+        <!-- Testimoni -->
+        <div class="bento-card testimonial-card">
+          <h3>Kata Pelanggan Kami</h3>
+          <p class="quote-text" id="testimonialQuote">
+            "Kopi Susu Gula Aren dan Espana Coffee-nya juara banget. Suasananya tenang, cocok buat nugas atau ngobrol sore bareng teman."
+          </p>
+          <div class="testimonial-footer">
+            <div class="reviewer">
+              <div class="reviewer-avatar" id="reviewerInitial">R</div>
+              <div>
+                <h4 id="reviewerName">Raka Pratama</h4>
+                <div class="stars">★★★★★</div>
+              </div>
+            </div>
+            <div class="carousel-dots" id="testimonialDots">
+              <button class="dot active" onclick="setTestimonial(0)" aria-label="Testimoni 1"></button>
+              <button class="dot" onclick="setTestimonial(1)" aria-label="Testimoni 2"></button>
+              <button class="dot" onclick="setTestimonial(2)" aria-label="Testimoni 3"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Delivery / Takeaway -->
+        <div class="bento-card delivery-card">
+          <div class="delivery-text">
+            <h3>Kopi Segar, Siap Diantar ke Tempatmu</h3>
+            <p>Pilih menu favoritmu langsung dari web, kirim daftar pesanan ke WhatsApp kami, dan pesananmu segera diracik.</p>
+            <div class="delivery-badges">
+              <span><i data-lucide="zap"></i> Respon Cepat</span>
+              <span><i data-lucide="message-circle"></i> Pesan via WA</span>
+              <span><i data-lucide="shield-check"></i> Racikan Segar</span>
+            </div>
+          </div>
+          <div class="delivery-visual">
+            <img
+              src="https://images.unsplash.com/photo-1577968897966-3d4325b36b61?auto=format&fit=crop&w=400&q=80"
+              alt="Takeaway Cup ditanahdatar"
+              loading="lazy"
+            />
+            <div class="stamp-circle">
+              <span>FRESH & FAST<br />DELIVERY</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="kontak">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-logo footer-logo">
+          <span class="brand-monogram light">DT</span>
+          <div class="brand-text">
+            <span class="brand-name">ditanahdatar</span>
+            <span class="brand-sub">COFFEE & SPACE</span>
+          </div>
+        </div>
+        <p>Menghadirkan kehangatan di setiap seduhan kopi manual, racikan susu, dan sajian penyegar hari.</p>
+        <div class="social-links">
+          <a href="#kontak" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+          <a href="#kontak" aria-label="WhatsApp"><i data-lucide="message-circle"></i></a>
+          <a href="#kontak" aria-label="Lokasi"><i data-lucide="map-pin"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Tautan Cepat</h4>
+        <ul>
+          <li><a href="#beranda">Beranda</a></li>
+          <li><a href="#menu-favorit">Menu Favorit</a></li>
+          <li><a href="#katalog-menu">Daftar Menu</a></li>
+          <li><a href="#tentang">Tentang Kami</a></li>
+          <li><a href="#acara">Acara</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Kategori Sajian</h4>
+        <ul>
+          <li><a href="#katalog-menu" onclick="filterByCategory('Manual Brew')">Manual Brew</a></li>
+          <li><a href="#katalog-menu" onclick="filterByCategory('Coffee Based')">Coffee Based</a></li>
+          <li><a href="#katalog-menu" onclick="filterByCategory('Coffee Milk')">Coffee Milk</a></li>
+          <li><a href="#katalog-menu" onclick="filterByCategory('Mocktail')">Mocktail & Signature</a></li>
+          <li><a href="#katalog-menu" onclick="filterByCategory('Tea Based')">Tea, Jus & Ice Cream</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Hubungi Kami</h4>
+        <ul class="contact-list">
+          <li><i data-lucide="phone"></i> +62 812-3456-7890</li>
+          <li><i data-lucide="mail"></i> halo@ditanahdatar.id</li>
+          <li><i data-lucide="clock"></i> Buka Setiap Hari: 09.00 – 23.00</li>
+          <li><i data-lucide="map-pin"></i> Tanah Datar, Indonesia</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 ditanahdatar. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- SLIDE-OVER CART DRAWER (TANPA HARGA, FOKUS DAFTAR PESANAN WA) -->
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h3>Daftar Pesananmu</h3>
+        <span class="drawer-sub">Kirim langsung ke WhatsApp barista</span>
+      </div>
+      <button class="icon-btn" id="closeCartBtn" aria-label="Tutup Keranjang">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer">
+      <!-- Daftar item keranjang dirender via JS -->
+    </div>
+
+    <div class="drawer-footer">
+      <div class="order-form-group">
+        <label for="customerName">Nama Pemesan</label>
+        <input type="text" id="customerName" placeholder="Contoh: Budi" />
+      </div>
+
+      <div class="order-form-group">
+        <label for="promoInput">Kode Promo (Opsional)</label>
+        <div class="promo-input-row">
+          <input type="text" id="promoInput" placeholder="Masukkan kode promo" />
+          <button type="button" class="btn btn-secondary btn-sm" id="applyPromoFieldBtn">Pakai</button>
+        </div>
+        <small class="promo-status" id="promoStatus"></small>
+      </div>
+
+      <div class="order-form-group">
+        <label for="orderNotes">Catatan Tambahan</label>
+        <input type="text" id="orderNotes" placeholder="Contoh: Less sugar, es terpisah, meja 4..." />
+      </div>
+
+      <div class="summary-line">
+        <span>Total Item</span>
+        <strong id="totalItemsCount">0 gelas</strong>
+      </div>
+
+      <button class="btn btn-primary btn-full" id="checkoutWaBtn">
+        <i data-lucide="send"></i> Pesan via WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toastNotification"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
